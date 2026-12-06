@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Operação Claude — Claude na prática, um passo por dia. Plataforma guiada para fazer o Claude trabalhar por você, sem saber programar." />
+<link rel="icon" href="data:," />
+<title>Operação Claude — Claude na prática, um passo por dia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#FFFBF4;
+    --bg-soft:#FFF6E9;
+    --surface:#FFFFFF;
+    --surface-2:#FFF9EF;
+    --ink:#1C1917;
+    --ink-2:#44403C;
+    --muted:#78716C;
+    --line:#EADBC8;
+    --line-strong:#D6C3A8;
+    --accent:#C4532E;
+    --accent-hover:#A8431F;
+    --accent-soft:#FDECE3;
+    --accent-ink:#7C2D12;
+    --dark:#1C1917;
+    --dark-2:#292524;
+    --green:#15803D;
+    --green-soft:#DCFCE7;
+    --gold:#B45309;
+    --radius-sm:10px;
+    --radius:16px;
+    --radius-lg:24px;
+    --shadow:0 20px 50px rgba(28,25,23,.10);
+    --shadow-sm:0 6px 24px rgba(28,25,23,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0C0A09;
+      --bg-soft:#1C1917;
+      --surface:#1C1917;
+      --surface-2:#292524;
+      --ink:#FAFAF9;
+      --ink-2:#D6D3D1;
+      --muted:#A8A29E;
+      --line:#292524;
+      --line-strong:#44403C;
+      --accent:#E07A52;
+      --accent-hover:#EA8A64;
+      --accent-soft:#3B2318;
+      --accent-ink:#FDBA9B;
+      --dark:#FAFAF9;
+      --dark-2:#E7E5E4;
+      --green-soft:#14532D;
+      --shadow:0 20px 50px rgba(0,0,0,.45);
+      --shadow-sm:0 6px 24px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+  body{margin:0; font-family:"Manrope",system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased}
+  img{max-width:100%}
+  a{color:inherit}
+  button,[role="button"],summary{ min-height:44px }
+  .wrap{max-width:1140px; margin:0 auto; padding:0 24px}
+  .serif{font-family:"Newsreader",Georgia,serif; font-style:italic; font-weight:500}
+
+  /* Header */
+  .topbar{position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(14px); border-bottom:1px solid var(--line)}
+  .topbar-in{display:flex; align-items:center; justify-content:space-between; gap:16px; height:68px}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; font-weight:800; letter-spacing:-.02em; font-size:1.05rem}
+  .brand-mark{width:38px; height:38px; border-radius:11px; background:var(--ink); color:var(--bg); display:grid; place-items:center; font-size:.78rem; font-weight:800; letter-spacing:.02em; flex:none}
+  .brand small{display:block; font-weight:600; font-size:.72rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; margin-top:-3px}
+  .nav{display:flex; align-items:center; gap:6px}
+  .nav a.link{padding:10px 14px; text-decoration:none; font-weight:600; font-size:.92rem; color:var(--ink-2); border-radius:999px}
+  .nav a.link:hover{background:var(--surface-2); color:var(--ink)}
+  @media(max-width:760px){ .nav a.link{display:none} }
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:999px; font-weight:800; font-size:.98rem; padding:14px 26px; text-decoration:none; border:1px solid transparent; cursor:pointer; transition:transform .15s ease, background .15s ease, box-shadow .15s ease; white-space:nowrap}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--accent); color:#FFF7ED; box-shadow:0 10px 24px rgba(196,83,46,.28)}
+  .btn-primary:hover{background:var(--accent-hover)}
+  .btn-dark{background:var(--ink); color:var(--bg)}
+  .btn-dark:hover{opacity:.92}
+  .btn-ghost{background:transparent; color:var(--ink); border-color:var(--line-strong)}
+  .btn-ghost:hover{background:var(--surface)}
+  .btn-sm{padding:10px 18px; font-size:.9rem}
+  .btn-block{width:100%}
+
+  /* Hero */
+  .hero{padding:64px 0 28px; overflow:hidden}
+  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center}
+  @media(max-width:940px){ .hero-grid{grid-template-columns:1fr} .hero{padding-top:40px} }
+  .pill{display:inline-flex; align-items:center; gap:8px; background:var(--accent-soft); color:var(--accent-ink); font-weight:700; font-size:.82rem; padding:7px 14px 7px 10px; border-radius:999px; border:1px solid color-mix(in srgb, var(--accent) 22%, transparent)}
+  .pill i{width:8px; height:8px; border-radius:50%; background:var(--accent); display:block}
+  h1{font-size:clamp(2.4rem,5.2vw,3.9rem); line-height:1.04; letter-spacing:-.035em; font-weight:800; margin:20px 0 18px}
+  h1 .serif{letter-spacing:-.01em; color:var(--accent)}
+  .lead{font-size:1.16rem; color:var(--ink-2); max-width:34rem; margin:0 0 28px; line-height:1.65}
+  .lead strong{color:var(--ink)}
+  .hero-ctas{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+  .hero-note{margin-top:16px; font-size:.88rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px 18px}
+  .hero-note span{display:inline-flex; align-items:center; gap:6px}
+  .check{color:var(--green); font-weight:800}
+  .hero-stats{display:flex; gap:0; margin-top:36px; border-top:1px solid var(--line); padding-top:22px; max-width:520px}
+  .stat{flex:1}
+  .stat + .stat{border-left:1px solid var(--line); padding-left:20px}
+  .stat b{display:block; font-size:1.45rem; letter-spacing:-.03em; line-height:1}
+  .stat span{font-size:.82rem; color:var(--muted); font-weight:600}
+
+  /* Platform mockup */
+  .mock-wrap{position:relative}
+  .mock{background:var(--surface); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); overflow:hidden}
+  .mock-bar{display:flex; align-items:center; gap:7px; padding:13px 16px; border-bottom:1px solid var(--line); background:var(--surface-2)}
+  .mock-bar i{width:11px; height:11px; border-radius:50%; background:var(--line-strong); display:block}
+  .mock-bar i:first-child{background:#E07856}
+  .mock-bar span{margin-left:8px; font-size:.78rem; font-weight:700; color:var(--muted); letter-spacing:.02em}
+  .mock-body{display:grid; grid-template-columns:172px 1fr; min-height:340px}
+  @media(max-width:520px){ .mock-body{grid-template-columns:1fr} .mock-side{display:none} }
+  .mock-side{border-right:1px solid var(--line); padding:18px 14px; background:var(--surface-2)}
+  .mock-side h5{margin:0 0 12px; font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+  .side-step{display:flex; gap:9px; align-items:flex-start; padding:8px 8px; border-radius:9px; font-size:.82rem; font-weight:700; line-height:1.3}
+  .side-step small{display:block; font-weight:600; color:var(--muted); font-size:.72rem}
+  .side-step.done{color:var(--ink-2)}
+  .side-step.now{background:var(--accent-soft); color:var(--accent-ink)}
+  .dot{width:20px; height:20px; border-radius:50%; flex:none; display:grid; place-items:center; font-size:.65rem; font-weight:800; border:2px solid var(--line-strong); color:var(--muted); background:var(--surface)}
+  .side-step.done .dot{background:var(--green); border-color:var(--green); color:#fff}
+  .side-step.now .dot{background:var(--accent); border-color:var(--accent); color:#fff}
+  .mock-main{padding:22px}
+  .mock-main .tag{font-size:.7rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
+  .mock-main h4{margin:6px 0 8px; font-size:1.18rem; letter-spacing:-.02em; line-height:1.3}
+  .mock-main p{margin:0; font-size:.9rem; color:var(--ink-2)}
+  .progress{height:9px; background:var(--bg-soft); border:1px solid var(--line); border-radius:999px; overflow:hidden; margin:16px 0 8px}
+  .progress i{display:block; height:100%; width:38%; background:var(--accent); border-radius:999px}
+  .progress-label{display:flex; justify-content:space-between; font-size:.76rem; font-weight:700; color:var(--muted)}
+  .mock-task{display:flex; gap:10px; align-items:flex-start; border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-top:14px; font-size:.86rem}
+  .mock-task b{display:block; font-size:.88rem}
+  .mock-task span{color:var(--muted); font-size:.8rem}
+  .mock-cta{margin-top:16px; background:var(--ink); color:var(--bg); text-align:center; font-weight:800; font-size:.9rem; padding:12px; border-radius:11px}
+  .float-card{position:absolute; right:-10px; bottom:-22px; background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow-sm); border-radius:14px; padding:14px 16px; display:flex; gap:12px; align-items:center; max-width:270px}
+  @media(max-width:940px){ .float-card{position:static; margin-top:16px; max-width:none} }
+  .float-card .ic{width:40px; height:40px; border-radius:11px; background:var(--green-soft); display:grid; place-items:center; font-size:1.1rem; flex:none}
+  .float-card b{font-size:.88rem; display:block; line-height:1.3}
+  .float-card span{font-size:.78rem; color:var(--muted)}
+
+  /* Sections */
+  section{padding:72px 0}
+  .section-head{max-width:680px; margin-bottom:40px}
+  .section-head.center{margin-left:auto; margin-right:auto; text-align:center}
+  .eyebrow{font-size:.78rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:12px}
+  h2{font-size:clamp(1.8rem,3.6vw,2.6rem); letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; font-weight:800}
+  h2 .serif{color:var(--accent)}
+  .sub{color:var(--ink-2); font-size:1.05rem; margin:0}
+
+  .pain-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  @media(max-width:860px){ .pain-grid{grid-template-columns:1fr} }
+  .pain{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px}
+  .pain .n{font-family:"Newsreader",serif; font-style:italic; font-size:1.6rem; color:var(--accent); line-height:1}
+  .pain h3{margin:12px 0 8px; font-size:1.08rem; letter-spacing:-.01em}
+  .pain p{margin:0; color:var(--ink-2); font-size:.95rem}
+
+  /* Before / After */
+  .ba{background:var(--dark); color:#FAFAF9; border-radius:28px; padding:44px; }
+  @media (prefers-color-scheme: dark){ .ba{background:#171412; border:1px solid var(--line)} }
+  @media(max-width:640px){ .ba{padding:28px 22px} }
+  .ba h2{color:#FAFAF9}
+  .ba .sub{color:#D6D3D1}
+  .ba-tabs{display:flex; gap:8px; margin:28px 0 20px; flex-wrap:wrap}
+  .ba-tab{border:1px solid #44403C; background:transparent; color:#E7E5E4; padding:10px 20px; border-radius:999px; font-weight:700; font-family:inherit; font-size:.92rem; cursor:pointer}
+  .ba-tab[aria-selected="true"]{background:#FAFAF9; color:#1C1917; border-color:#FAFAF9}
+  .ba-panel{background:#292524; border:1px solid #44403C; border-radius:16px; padding:24px; font-size:.98rem; line-height:1.7}
+  @media (prefers-color-scheme: dark){ .ba-panel{background:#0C0A09} }
+  .ba-panel .lbl{font-size:.72rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#FDBA9B; margin-bottom:10px}
+  .ba-panel code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.88em; background:rgba(255,255,255,.07); padding:2px 6px; border-radius:6px}
+  .ba-result{margin-top:16px; padding-top:16px; border-top:1px dashed #57534E; color:#E7E5E4}
+  .ba-result b{color:#FAFAF9}
+
+  /* Roadmap */
+  .roadmap{display:grid; grid-template-columns:300px 1fr; gap:22px; align-items:start}
+  @media(max-width:860px){ .roadmap{grid-template-columns:1fr} }
+  .steps-list{display:flex; flex-direction:column; gap:8px}
+  .step-btn{display:flex; gap:14px; align-items:center; text-align:left; width:100%; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 18px; cursor:pointer; font-family:inherit; color:var(--ink)}
+  .step-btn:hover{border-color:var(--line-strong)}
+  .step-btn[aria-selected="true"]{border-color:var(--accent); background:var(--accent-soft)}
+  .step-btn .num{width:36px; height:36px; border-radius:50%; flex:none; display:grid; place-items:center; font-weight:800; font-size:.9rem; background:var(--bg-soft); border:1px solid var(--line-strong)}
+  .step-btn[aria-selected="true"] .num{background:var(--accent); color:#fff; border-color:var(--accent)}
+  .step-btn b{display:block; font-size:1rem; line-height:1.25}
+  .step-btn span{font-size:.8rem; color:var(--muted); font-weight:600}
+  .step-detail{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); padding:34px; box-shadow:var(--shadow-sm)}
+  @media(max-width:640px){ .step-detail{padding:24px} }
+  .step-detail .days{display:inline-block; background:var(--bg-soft); border:1px solid var(--line); padding:5px 12px; border-radius:999px; font-size:.78rem; font-weight:800; color:var(--ink-2)}
+  .step-detail h3{font-size:1.6rem; letter-spacing:-.02em; margin:16px 0 10px}
+  .step-detail p{color:var(--ink-2); margin:0 0 18px; max-width:36rem}
+  .deliver{background:var(--surface-2); border:1px solid var(--line); border-radius:14px; padding:18px 20px}
+  .deliver h4{margin:0 0 10px; font-size:.8rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+  .deliver ul{margin:0; padding:0; list-style:none; display:grid; gap:8px}
+  .deliver li{display:flex; gap:10px; font-size:.95rem; font-weight:600}
+  .deliver li::before{content:"✓"; color:var(--green); font-weight:800}
+
+  /* Inside */
+  .inside-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  @media(max-width:860px){ .inside-grid{grid-template-columns:1fr} }
+  .feature{display:flex; gap:16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px}
+  .feature .ic{width:46px; height:46px; border-radius:13px; background:var(--accent-soft); display:grid; place-items:center; flex:none}
+  .feature .ic svg{width:22px; height:22px; stroke:var(--accent); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+  .feature h3{margin:2px 0 6px; font-size:1.02rem}
+  .feature p{margin:0; color:var(--ink-2); font-size:.93rem}
+
+  /* Compare table */
+  .compare{border:1px solid var(--line); border-radius:var(--radius-lg); overflow:hidden; background:var(--surface)}
+  .compare table{width:100%; border-collapse:collapse; font-size:.95rem}
+  .compare th,.compare td{padding:16px 20px; text-align:left; vertical-align:top}
+  .compare thead th{background:var(--surface-2); font-size:.85rem; letter-spacing:.02em; border-bottom:1px solid var(--line)}
+  .compare tbody tr + tr td{border-top:1px solid var(--line)}
+  .compare td:first-child{font-weight:700; width:34%}
+  .compare .hl{background:var(--accent-soft)}
+  .compare thead .hl{color:var(--accent-ink)}
+  @media(max-width:700px){
+    .compare table,.compare tbody,.compare tr,.compare td{display:block; width:100%}
+    .compare thead{display:none}
+    .compare td{padding:10px 20px}
+    .compare td:first-child{width:100%; padding-top:18px}
+    .compare td[data-l]::before{content:attr(data-l) " — "; font-weight:800; font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted)}
+    .compare tbody tr{padding-bottom:10px; border-top:1px solid var(--line)}
+    .compare tbody tr:first-child{border-top:none}
+    .compare tbody tr + tr td{border-top:none}
+  }
+
+  /* Pricing */
+  .pricing-wrap{background:var(--bg-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .plans{display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:860px; margin:0 auto; align-items:stretch}
+  @media(max-width:760px){ .plans{grid-template-columns:1fr} }
+  .plan{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); padding:32px; display:flex; flex-direction:column; position:relative}
+  .plan.pop{border:2px solid var(--accent); box-shadow:var(--shadow)}
+  .plan .pop-tag{position:absolute; top:-14px; left:50%; transform:translateX(-50%); background:var(--accent); color:#fff; font-size:.75rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:6px 16px; border-radius:999px; white-space:nowrap}
+  .plan h3{margin:0; font-size:1rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+  .price{display:flex; align-items:baseline; gap:4px; margin:14px 0 2px}
+  .price .cur{font-size:1.1rem; font-weight:700; color:var(--ink-2)}
+  .price .val{font-size:3rem; font-weight:800; letter-spacing:-.04em; line-height:1}
+  .price .per{color:var(--muted); font-weight:700}
+  .plan .total{font-size:.88rem; color:var(--muted); margin:0 0 20px}
+  .plan .total b{color:var(--ink)}
+  .plan ul{list-style:none; margin:0 0 26px; padding:20px 0 0; border-top:1px solid var(--line); display:grid; gap:11px; font-size:.95rem}
+  .plan li{display:flex; gap:10px}
+  .plan li::before{content:"✓"; color:var(--green); font-weight:800; flex:none}
+  .plan li.off{color:var(--muted)}
+  .plan li.off::before{content:"—"; color:var(--muted)}
+  .plan .btn{margin-top:auto}
+  .save{display:inline-block; background:var(--green-soft); color:var(--green); font-weight:800; font-size:.78rem; padding:4px 10px; border-radius:999px; margin-left:8px; vertical-align:middle}
+  @media (prefers-color-scheme: dark){ .save{color:#86EFAC} }
+  .secure-note{text-align:center; color:var(--muted); font-size:.88rem; margin-top:22px}
+
+  /* Guarantee + FAQ */
+  .guarantee{display:grid; grid-template-columns:auto 1fr; gap:28px; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); padding:36px}
+  @media(max-width:640px){ .guarantee{grid-template-columns:1fr; padding:26px} }
+  .seal{width:110px; height:110px; border-radius:50%; background:var(--accent-soft); border:2px dashed var(--accent); display:grid; place-items:center; text-align:center; padding:12px}
+  .seal b{font-size:1.5rem; line-height:1; display:block; color:var(--accent-ink)}
+  .seal span{font-size:.62rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-ink)}
+  .guarantee h3{margin:0 0 8px; font-size:1.35rem; letter-spacing:-.02em}
+  .guarantee p{margin:0; color:var(--ink-2); max-width:38rem}
+
+  .faq{max-width:760px; margin:0 auto}
+  .faq details{border:1px solid var(--line); background:var(--surface); border-radius:14px; margin-bottom:10px; overflow:hidden}
+  .faq summary{cursor:pointer; list-style:none; padding:18px 22px; font-weight:700; font-size:1rem; display:flex; justify-content:space-between; gap:16px; align-items:center}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+"; font-size:1.4rem; font-weight:400; color:var(--accent); flex:none; line-height:1}
+  .faq details[open ] summary::after{content:"−"}
+  .faq .a{padding:0 22px 20px; color:var(--ink-2); font-size:.95rem}
+  .faq .a p{margin:0}
+
+  /* Final CTA */
+  .final{background:var(--ink); color:var(--bg); border-radius:28px; padding:56px 40px; text-align:center}
+  @media(max-width:640px){ .final{padding:40px 24px} }
+  .final h2{color:var(--bg); max-width:640px; margin-left:auto; margin-right:auto}
+  .final h2 .serif{color:#F0A184}
+  .final p{color:color-mix(in srgb, var(--bg) 72%, transparent); max-width:520px; margin:0 auto 28px}
+  .final .btn-primary{box-shadow:none}
+  .final .micro{margin-top:16px; font-size:.85rem; color:color-mix(in srgb, var(--bg) 60%, transparent)}
+
+  footer{padding:36px 0 48px; color:var(--muted); font-size:.88rem}
+  .foot{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:24px}
+  footer a{text-decoration:none; font-weight:600}
+  footer a:hover{text-decoration:underline}
+
+  .reveal{opacity:1}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#topo" aria-label="Operação Claude">
+      <span class="brand-mark">OC</span>
+      <span>Operação Claude<small>Claude na prática</small></span>
+    </a>
+    <nav class="nav" aria-label="Navegação">
+      <a class="link" href="#metodo">O método</a>
+      <a class="link" href="#plataforma">A plataforma</a>
+      <a class="link" href="#planos">Planos</a>
+      <a class="link" href="#faq">Perguntas</a>
+      <a class="btn btn-primary btn-sm" href="#planos">Começar agora</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill"><i></i> Plataforma guiada · Sem precisar programar</span>
+        <h1>Pare de usar o Claude como um Google. Faça ele <span class="serif">trabalhar por você.</span></h1>
+        <p class="lead">A <strong>Operação Claude</strong> é uma plataforma com <strong>um passo guiado por dia</strong>: em vez de assistir a aulas, você executa — e em 30 dias o Claude passa a escrever, organizar, resumir e automatizar o seu trabalho de verdade.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#planos">Quero começar hoje →</a>
+          <a class="btn btn-ghost" href="#metodo">Ver o Método Roadmap Claude</a>
+        </div>
+        <div class="hero-note">
+          <span><span class="check">✓</span> Garantia de 7 dias</span>
+          <span><span class="check">✓</span> Cancele quando quiser</span>
+          <span><span class="check">✓</span> Acesso imediato</span>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>6</b><span>etapas no roadmap</span></div>
+          <div class="stat"><b>30 dias</b><span>até delegar de verdade</span></div>
+          <div class="stat"><b>15 min</b><span>por dia, no seu ritmo</span></div>
+        </div>
+      </div>
+
+      <div class="mock-wrap" aria-hidden="true">
+        <div class="mock">
+          <div class="mock-bar"><i></i><i></i><i></i><span>Plataforma Operação Claude · Visão ilustrativa</span></div>
+          <div class="mock-body">
+            <aside class="mock-side">
+              <h5>Seu Roadmap</h5>
+              <div class="side-step done"><span class="dot">✓</span><span>Base<small>Concluído</small></span></div>
+              <div class="side-step done"><span class="dot">✓</span><span>Prompt<small>Concluído</small></span></div>
+              <div class="side-step now"><span class="dot">3</span><span>Delegar<small>Dia 9 de 30</small></span></div>
+              <div class="side-step"><span class="dot">4</span><span>Skills<small>Bloqueado</small></span></div>
+              <div class="side-step"><span class="dot">5</span><span>Conectar<small>Bloqueado</small></span></div>
+              <div class="side-step"><span class="dot">6</span><span>Agentes<small>Bloqueado</small></span></div>
+            </aside>
+            <div class="mock-main">
+              <span class="tag">Passo de hoje · Etapa Delegar</span>
+              <h4>Delegue sua primeira tarefa repetitiva</h4>
+              <p>Escolha uma tarefa que você faz toda semana — um relatório, um e-mail padrão, um resumo — e monte a instrução que o Claude vai executar por você.</p>
+              <div class="progress"><i></i></div>
+              <div class="progress-label"><span>Progresso do roadmap</span><span>38%</span></div>
+              <div class="mock-task"><span class="check">✓</span><span><b>Modelo pronto para copiar</b><span>Instrução de delegação testada, é só adaptar</span></span></div>
+              <div class="mock-task"><span class="check">✓</span><span><b>Exemplo resolvido</b><span>Veja a tarefa pronta antes de fazer a sua</span></span></div>
+              <div class="mock-cta">Fazer o passo de hoje · 15 min</div>
+            </div>
+          </div>
+        </div>
+        <div class="float-card">
+          <span class="ic">⏱️</span>
+          <span><b>2h47 economizadas nesta semana</b><span>Relatórios e e-mails delegados ao Claude</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEM -->
+  <section style="padding-top:48px">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">O problema</div>
+        <h2>Você já tem a ferramenta. Falta o <span class="serif">método.</span></h2>
+        <p class="sub">A maioria das pessoas abre o Claude, faz uma pergunta solta, recebe uma resposta genérica — e volta a fazer tudo na mão. Não é falta de capacidade. É falta de um caminho.</p>
+      </div>
+      <div class="pain-grid">
+        <article class="pain reveal">
+          <div class="n">01</div>
+          <h3>Pergunta solta, resposta solta</h3>
+          <p>Sem estrutura, o Claude responde no nível da pergunta. Você pede “um texto”, ele entrega um rascunho qualquer — e você reescreve tudo do zero.</p>
+        </article>
+        <article class="pain reveal">
+          <div class="n">02</div>
+          <h3>Toda vez começa do zero</h3>
+          <p>Nenhuma instrução salva, nenhum modelo reutilizável. A tarefa da semana que vem leva o mesmo tempo da tarefa de hoje. Nada acumula.</p>
+        </article>
+        <article class="pain reveal">
+          <div class="n">03</div>
+          <h3>Curso não vira prática</h3>
+          <p>Horas de aula gravada sobre “o futuro da IA” — e na segunda-feira você continua respondendo e-mail, montando planilha e resumindo reunião na mão.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <section style="padding-top:8px">
+    <div class="wrap">
+      <div class="ba reveal">
+        <div class="eyebrow" style="color:#F0A184">Na prática</div>
+        <h2>A mesma tarefa. <span class="serif">Outro resultado.</span></h2>
+        <p class="sub">Veja o que muda quando você sai do improviso e passa a delegar com método.</p>
+        <div class="ba-tabs" role="tablist" aria-label="Antes e depois">
+          <button class="ba-tab" role="tab" aria-selected="false" data-ba="antes">Sem método</button>
+          <button class="ba-tab" role="tab" aria-selected="true" data-ba="depois">Com o Método Roadmap Claude</button>
+        </div>
+        <div class="ba-panel" id="ba-antes" hidden>
+          <div class="lbl">O pedido</div>
+          <p style="margin:0">“Claude, faz um resumo dessa reunião pra mim.”</p>
+          <div class="ba-result"><b>O que volta:</b> um parágrafo genérico, sem decisões, sem responsáveis, sem próximos passos. Você ouve a gravação de novo e escreve o resumo na mão. <b>Tempo gasto: 40 minutos.</b></div>
+        </div>
+        <div class="ba-panel" id="ba-depois">
+          <div class="lbl">O pedido — com a instrução da Etapa Delegar</div>
+          <p style="margin:0">“Aja como meu chefe de gabinete. A partir desta transcrição, entregue: <code>1)</code> decisões tomadas, <code>2)</code> tarefas com responsável e prazo, <code>3)</code> pontos em aberto. Formato de tabela, tom direto, máximo de 200 palavras.”</p>
+          <div class="ba-result"><b>O que volta:</b> a ata pronta para enviar ao time — decisões, donos e prazos organizados. Você revisa em 3 minutos e despacha. <b>Tempo gasto: 5 minutos.</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="metodo" style="padding-top:16px">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Método Roadmap Claude</div>
+        <h2>Um caminho de 6 etapas. <span class="serif">Sem atalhos, sem enrolação.</span></h2>
+        <p class="sub">Cada etapa destrava a próxima. Você só avança quando executa — e cada passo termina com algo funcionando no seu trabalho, não com uma aula assistida. Toque em uma etapa para ver o que você constrói nela.</p>
+      </div>
+      <div class="roadmap reveal">
+        <div class="steps-list" role="tablist" aria-label="Etapas do Método Roadmap Claude" id="stepsList"></div>
+        <div class="step-detail" id="stepDetail" role="tabpanel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIDE -->
+  <section id="plataforma" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Dentro da plataforma</div>
+        <h2>Não é um curso. É um <span class="serif">sistema de execução.</span></h2>
+        <p class="sub">Nada de biblioteca infinita de vídeos para você se perder. A plataforma te diz qual é o passo de hoje, te dá o modelo pronto e registra o seu progresso.</p>
+      </div>
+      <div class="inside-grid">
+        <article class="feature reveal">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+          <div><h3>Um passo por dia, sem decisão</h3><p>Você abre e já sabe o que fazer. Cada passo leva cerca de 15 minutos e termina com uma entrega concreta no seu trabalho real.</p></div>
+        </article>
+        <article class="feature reveal">
+          <span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M8 8h8M8 16h5"/></svg></span>
+          <div><h3>Modelos prontos para copiar</h3><p>Prompts, instruções e estruturas testadas para e-mails, relatórios, resumos, planilhas e conteúdo. Copie, adapte, execute.</p></div>
+        </article>
+        <article class="feature reveal">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+          <div><h3>Sua biblioteca pessoal de Skills</h3><p>Ao longo do roadmap, você monta suas próprias Skills — instruções permanentes que fazem o Claude trabalhar sempre do seu jeito.</p></div>
+        </article>
+        <article class="feature reveal">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 15c3-2 5 2 8 0s5 2 8 0V5c-3 2-5-2-8 0S7 7 4 5"/></svg></span>
+          <div><h3>Progresso visível</h3><p>Roadmap com etapas concluídas, sequência de dias e tarefas delegadas. Você vê, em números, quanto tempo parou de gastar.</p></div>
+        </article>
+        <article class="feature reveal">
+          <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+          <div><h3>Feito para quem trabalha</h3><p>Sem código, sem jargão técnico, sem pré-requisito. Se você usa o computador para trabalhar, você consegue executar cada passo.</p></div>
+        </article>
+        <article class="feature reveal">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg></span>
+          <div><h3>Atualizações incluídas</h3><p>O Claude muda toda semana — novos recursos, novas formas de trabalhar. O roadmap é atualizado e você recebe tudo sem pagar a mais.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <div class="eyebrow">Comparativo honesto</div>
+        <h2>Por que não é “mais um curso de IA”</h2>
+      </div>
+      <div class="compare reveal">
+        <table>
+          <thead>
+            <tr><th></th><th>Aprender sozinho</th><th>Curso gravado</th><th class="hl">Operação Claude</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Formato</td>
+              <td data-l="Sozinho">Vídeos soltos, sem ordem</td>
+              <td data-l="Curso">Aulas longas para assistir</td>
+              <td data-l="Operação Claude" class="hl"><b>Um passo executável por dia</b></td>
+            </tr>
+            <tr>
+              <td>Resultado em 30 dias</td>
+              <td data-l="Sozinho">Conhecimento disperso</td>
+              <td data-l="Curso">Certificado na gaveta</td>
+              <td data-l="Operação Claude" class="hl"><b>Tarefas reais delegadas ao Claude</b></td>
+            </tr>
+            <tr>
+              <td>Modelos prontos</td>
+              <td data-l="Sozinho">Você cria tudo do zero</td>
+              <td data-l="Curso">Slides e PDFs genéricos</td>
+              <td data-l="Operação Claude" class="hl"><b>Prompts e Skills para copiar e adaptar</b></td>
+            </tr>
+            <tr>
+              <td>Preço</td>
+              <td data-l="Sozinho">Grátis — e custa seu tempo</td>
+              <td data-l="Curso">R$ 778 à vista, pagamento único*</td>
+              <td data-l="Operação Claude" class="hl"><b>A partir de R$ 39,90/mês, cancele quando quiser</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="color:var(--muted); font-size:.82rem; margin-top:12px">*Valor de referência de trilhas equivalentes vendidas hoje no Brasil.</p>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="planos" class="pricing-wrap">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <div class="eyebrow">Planos</div>
+        <h2>Menos que um almoço por mês.<br /><span class="serif">Para economizar horas toda semana.</span></h2>
+        <p class="sub">Assinatura simples, sem fidelidade e sem taxa escondida. Você entra hoje, faz o primeiro passo em 15 minutos — e pode cancelar em dois cliques quando quiser.</p>
+      </div>
+      <div class="plans">
+        <article class="plan reveal">
+          <h3>Mensal</h3>
+          <div class="price"><span class="cur">R$</span><span class="val">49,90</span><span class="per">/mês</span></div>
+          <p class="total">Cobrado mensalmente. <b>Sem fidelidade.</b></p>
+          <ul>
+            <li>Acesso completo ao Método Roadmap Claude (6 etapas)</li>
+            <li>Um passo guiado por dia</li>
+            <li>Modelos e prompts prontos para copiar</li>
+            <li>Atualizações do roadmap incluídas</li>
+            <li class="off">Economize 20% no plano trimestral</li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="https://pay.hotmart.com/E108814145P?off=i15n461z" target="_blank" rel="noopener">Assinar o Mensal</a>
+        </article>
+        <article class="plan pop reveal">
+          <span class="pop-tag">Mais popular</span>
+          <h3>Trimestral <span class="save">−20%</span></h3>
+          <div class="price"><span class="cur">R$</span><span class="val">39,90</span><span class="per">/mês</span></div>
+          <p class="total">Total de <b>R$ 119,70</b> a cada 3 meses. Sem fidelidade.</p>
+          <ul>
+            <li>Acesso completo ao Método Roadmap Claude (6 etapas)</li>
+            <li>Um passo guiado por dia</li>
+            <li>Modelos e prompts prontos para copiar</li>
+            <li>Atualizações do roadmap incluídas</li>
+            <li><b>Tempo ideal para completar os 30 dias e montar suas Skills</b></li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="https://pay.hotmart.com/E108814145P?off=lad3yweb" target="_blank" rel="noopener">Assinar o Trimestral →</a>
+        </article>
+      </div>
+      <p class="secure-note">🔒 Pagamento seguro &nbsp;·&nbsp; Acesso imediato após a confirmação &nbsp;·&nbsp; Garantia incondicional de 7 dias</p>
+    </div>
+  </section>
+
+  <!-- GUARANTEE -->
+  <section>
+    <div class="wrap">
+      <div class="guarantee reveal">
+        <div class="seal"><div><b>7</b><span>dias de<br />garantia</span></div></div>
+        <div>
+          <h3>Risco zero: se não for para você, o dinheiro volta.</h3>
+          <p>Entre, faça os primeiros passos e veja a plataforma por dentro. Se em até 7 dias você sentir que a Operação Claude não vai mudar a forma como você trabalha, basta pedir o reembolso — devolvemos 100% do valor, sem perguntas e sem formulário escondido.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <div class="eyebrow">Perguntas frequentes</div>
+        <h2>Antes de você <span class="serif">começar</span></h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>Preciso saber programar?</summary>
+          <div class="a"><p>Não. A Operação Claude foi feita para quem usa o computador para trabalhar — gestores, empreendedores, profissionais liberais, criadores. Nenhum passo exige código. Quando o roadmap chega em recursos mais avançados (Skills, conexões e agentes), tudo é feito com instruções guiadas, clique a clique.</p></div>
+        </details>
+        <details>
+          <summary>Preciso pagar o Claude separado?</summary>
+          <div class="a"><p>A assinatura da Operação Claude é da plataforma de aprendizado. Os primeiros passos funcionam com a conta gratuita do Claude. Nas etapas de Skills, conexões e agentes, o plano pago do Claude libera mais recursos — e o próprio roadmap te mostra exatamente quando (e se) vale a pena para o seu caso.</p></div>
+        </details>
+        <details>
+          <summary>Quanto tempo por dia eu preciso?</summary>
+          <div class="a"><p>Cerca de 15 minutos. Cada dia tem um único passo, desenhado para caber antes do trabalho ou no intervalo do almoço. Perdeu um dia? Sem problema: o roadmap espera por você, sem punição e sem conteúdo expirando.</p></div>
+        </details>
+        <details>
+          <summary>Em quanto tempo vejo resultado?</summary>
+          <div class="a"><p>A primeira delegação real acontece na Etapa 3, por volta do dia 9 — uma tarefa repetitiva sua passa a ser executada pelo Claude. Ao fim dos 30 dias, você tem suas primeiras Skills montadas e um fluxo de trabalho que continua economizando tempo toda semana.</p></div>
+        </details>
+        <details>
+          <summary>Posso cancelar quando quiser?</summary>
+          <div class="a"><p>Sim. Não há fidelidade nem multa. Você cancela dentro da própria plataforma, em poucos cliques, e mantém o acesso até o fim do período já pago.</p></div>
+        </details>
+        <details>
+          <summary>E se eu não gostar?</summary>
+          <div class="a"><p>Você tem 7 dias de garantia incondicional a partir da assinatura. É só pedir dentro do prazo e devolvemos 100% do valor pago.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section style="padding-top:8px">
+    <div class="wrap">
+      <div class="final reveal">
+        <h2>Daqui a 30 dias, o Claude pode estar <span class="serif">trabalhando por você</span> — ou você pode estar fazendo tudo na mão de novo.</h2>
+        <p>O primeiro passo leva 15 minutos e acontece hoje. Base configurada, do jeito certo, já no primeiro dia.</p>
+        <a class="btn btn-primary" href="#planos" style="font-size:1.05rem; padding:16px 34px">Começar agora — a partir de R$ 39,90/mês</a>
+        <div class="micro">Garantia de 7 dias · Cancele quando quiser · Acesso imediato</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span><b style="color:var(--ink)">Operação Claude</b> — Claude na prática, um passo por dia.</span>
+    <span>Checkout seguro ativo — pagamento via Hotmart, com cartão, Pix e boleto.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // ---- Roadmap data ----
+  var steps = [
+    { n:1, name:"Base", days:"Dias 1–3", title:"Base — o Claude configurado do jeito certo",
+      desc:"Nada funciona bem sobre uma base errada. Aqui você configura sua conta, organiza seus projetos e aprende como o Claude “pensa” — o que ele faz bem, onde ele erra e como pedir para ele não errar.",
+      items:["Conta e projetos organizados por área da sua vida e do trabalho","Instruções permanentes de tom, formato e estilo — o Claude passa a responder do seu jeito","O mapa do que delegar e do que nunca delegar"] },
+    { n:2, name:"Prompt", days:"Dias 4–8", title:"Prompt — pedidos que voltam prontos",
+      desc:"A diferença entre uma resposta genérica e um trabalho pronto está na estrutura do pedido. Você aprende o formato que transforma “faz um texto aí” em entregas que você usa sem reescrever.",
+      items:["A estrutura de pedido em 4 partes: papel, contexto, tarefa e formato","Modelos prontos para e-mail, relatório, resumo e conteúdo","Como corrigir o Claude em uma rodada — sem começar do zero"] },
+    { n:3, name:"Delegar", days:"Dias 9–14", title:"Delegar — sua primeira tarefa sai das suas mãos",
+      desc:"O coração do método. Você escolhe as tarefas repetitivas que comem suas horas e monta, uma a uma, as instruções que o Claude executa por você — com revisão rápida e padrão de qualidade definido por você.",
+      items:["Inventário das suas tarefas repetitivas e o que delegar primeiro","Instrução de delegação completa para 3 tarefas reais suas","Rotina de revisão em menos de 5 minutos por entrega"] },
+    { n:4, name:"Skills", days:"Dias 15–20", title:"Skills — o Claude aprende o seu jeito, para sempre",
+      desc:"Em vez de repetir instruções toda vez, você transforma o que funciona em Skills: capacidades permanentes que o Claude carrega em toda conversa. É aqui que o ganho de tempo vira composto.",
+      items:["Sua primeira Skill montada passo a passo, sem código","Biblioteca pessoal com as Skills das suas tarefas principais","Como testar, ajustar e melhorar uma Skill com o uso"] },
+    { n:5, name:"Conectar", days:"Dias 21–26", title:"Conectar — o Claude dentro das suas ferramentas",
+      desc:"O Claude deixa de ser uma aba isolada e passa a trabalhar com o que você já usa: documentos, planilhas, arquivos e serviços conectados. Menos copiar e colar, mais trabalho fluindo.",
+      items:["Conexões com suas ferramentas de trabalho, guiadas clique a clique","Fluxos completos: do arquivo bruto à entrega pronta","Cuidados de privacidade: o que conectar e o que manter fora"] },
+    { n:6, name:"Agentes", days:"Dias 27–30+", title:"Agentes — trabalho acontecendo sem você pedir",
+      desc:"A etapa final: rotinas em que o Claude executa sequências inteiras de tarefas com autonomia supervisionada. Você sai do papel de operador e vira revisor — que é onde o seu tempo vale mais.",
+      items:["Seu primeiro agente montado com supervisão e limites claros","Rotinas recorrentes: relatórios, monitoramento e organização automática","Plano de evolução: o que automatizar nos próximos 60 dias"] }
+  ];
+
+  var list = document.getElementById('stepsList');
+  var detail = document.getElementById('stepDetail');
+
+  function renderDetail(s){
+    var lis = s.items.map(function(i){ return '<li>' + i + '</li>'; }).join('');
+    detail.innerHTML =
+      '<span class="days">Etapa ' + s.n + ' de 6 · ' + s.days + '</span>' +
+      '<h3>' + s.title + '</h3>' +
+      '<p>' + s.desc + '</p>' +
+      '<div class="deliver"><h4>Ao final desta etapa, você tem</h4><ul>' + lis + '</ul></div>';
+  }
+  steps.forEach(function(s, idx){
+    var b = document.createElement('button');
+    b.className = 'step-btn';
+    b.setAttribute('role','tab');
+    b.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+    b.innerHTML = '<span class="num">' + s.n + '</span><span><b>' + s.name + '</b><span>' + s.days + '</span></span>';
+    b.addEventListener('click', function(){
+      list.querySelectorAll('.step-btn').forEach(function(x){ x.setAttribute('aria-selected','false'); });
+      b.setAttribute('aria-selected','true');
+      renderDetail(s);
+    });
+    list.appendChild(b);
+  });
+  renderDetail(steps[0]);
+
+  // ---- Before / After tabs ----
+  var tabs = document.querySelectorAll('.ba-tab');
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.setAttribute('aria-selected','false'); });
+      t.setAttribute('aria-selected','true');
+      var which = t.getAttribute('data-ba');
+      document.getElementById('ba-antes').hidden = which !== 'antes';
+      document.getElementById('ba-depois').hidden = which !== 'depois';
+    });
+  });
+
+})();
+</script>
+</body>
+</html>

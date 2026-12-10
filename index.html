@@ -133,6 +133,11 @@ src="https://www.facebook.com/tr?id=2129746911007245&ev=PageView&noscript=1"
 
   /* Platform mockup */
   .mock-wrap{position:relative}
+  .proof{display:flex; flex-direction:column; align-items:center; gap:14px}
+  .phone{margin:0; width:min(300px,78vw); border-radius:34px; padding:10px; background:#1C1917; box-shadow:var(--shadow)}
+  .phone img{display:block; width:100%; height:auto; border-radius:26px}
+  .proof-cap{font-size:.85rem; color:var(--muted); text-align:center; max-width:320px; line-height:1.45}
+  .proof-cap b{color:var(--ink, inherit)}
   .mock{background:var(--surface); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); overflow:hidden}
   .mock-bar{display:flex; align-items:center; gap:7px; padding:13px 16px; border-bottom:1px solid var(--line); background:var(--surface-2)}
   .mock-bar i{width:11px; height:11px; border-radius:50%; background:var(--line-strong); display:block}
@@ -342,9 +347,10 @@ src="https://www.facebook.com/tr?id=2129746911007245&ev=PageView&noscript=1"
           <a class="btn btn-ghost" href="#metodo">Ver o Método Roadmap Claude</a>
         </div>
         <div class="hero-note">
+          <span><span class="check">✓</span> Pagamento seguro pela Hotmart</span>
+          <span><span class="check">✓</span> Aceita Pix</span>
           <span><span class="check">✓</span> Garantia de 7 dias</span>
           <span><span class="check">✓</span> Cancele quando quiser</span>
-          <span><span class="check">✓</span> Acesso imediato</span>
         </div>
         <div class="hero-stats">
           <div class="stat"><b>6</b><span>etapas no roadmap</span></div>
@@ -353,35 +359,11 @@ src="https://www.facebook.com/tr?id=2129746911007245&ev=PageView&noscript=1"
         </div>
       </div>
 
-      <div class="mock-wrap" aria-hidden="true">
-        <div class="mock">
-          <div class="mock-bar"><i></i><i></i><i></i><span>Plataforma Operação Claude · Visão ilustrativa</span></div>
-          <div class="mock-body">
-            <aside class="mock-side">
-              <h5>Seu Roadmap</h5>
-              <div class="side-step done"><span class="dot">✓</span><span>Base<small>Concluído</small></span></div>
-              <div class="side-step done"><span class="dot">✓</span><span>Prompt<small>Concluído</small></span></div>
-              <div class="side-step now"><span class="dot">3</span><span>Delegar<small>Dia 9 de 30</small></span></div>
-              <div class="side-step"><span class="dot">4</span><span>Skills<small>Bloqueado</small></span></div>
-              <div class="side-step"><span class="dot">5</span><span>Conectar<small>Bloqueado</small></span></div>
-              <div class="side-step"><span class="dot">6</span><span>Agentes<small>Bloqueado</small></span></div>
-            </aside>
-            <div class="mock-main">
-              <span class="tag">Passo de hoje · Etapa Delegar</span>
-              <h4>Delegue sua primeira tarefa repetitiva</h4>
-              <p>Escolha uma tarefa que você faz toda semana — um relatório, um e-mail padrão, um resumo — e monte a instrução que o Claude vai executar por você.</p>
-              <div class="progress"><i></i></div>
-              <div class="progress-label"><span>Progresso do roadmap</span><span>38%</span></div>
-              <div class="mock-task"><span class="check">✓</span><span><b>Modelo pronto para copiar</b><span>Instrução de delegação testada, é só adaptar</span></span></div>
-              <div class="mock-task"><span class="check">✓</span><span><b>Exemplo resolvido</b><span>Veja a tarefa pronta antes de fazer a sua</span></span></div>
-              <div class="mock-cta">Fazer o passo de hoje · 15 min</div>
-            </div>
-          </div>
-        </div>
-        <div class="float-card">
-          <span class="ic">⏱️</span>
-          <span><b>2h47 economizadas nesta semana</b><span>Relatórios e e-mails delegados ao Claude</span></span>
-        </div>
+      <div class="proof">
+        <figure class="phone">
+          <img src="img/plataforma-real.jpg" width="360" height="720" alt="Tela real da área do aluno da Operação Claude: anel de progresso do Roadmap e o Passo 1 com checklist" loading="eager">
+        </figure>
+        <figcaption class="proof-cap"><b>Tela real da plataforma</b> · é isso que você abre depois de assinar: o passo do dia, com checklist para marcar.</figcaption>
       </div>
     </div>
   </div>

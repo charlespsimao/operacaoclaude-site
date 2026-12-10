@@ -258,6 +258,7 @@ src="https://www.facebook.com/tr?id=2129746911007245&ev=PageView&noscript=1"
   /* Pricing */
   .pricing-wrap{background:var(--bg-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
   .plans{display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:860px; margin:0 auto; align-items:stretch}
+  .plans.one{grid-template-columns:1fr; max-width:460px}
   @media(max-width:760px){ .plans{grid-template-columns:1fr} }
   .plan{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); padding:32px; display:flex; flex-direction:column; position:relative}
   .plan.pop{border:2px solid var(--accent); box-shadow:var(--shadow)}
@@ -351,7 +352,7 @@ src="https://www.facebook.com/tr?id=2129746911007245&ev=PageView&noscript=1"
           <span><span class="check">✓</span> Pagamento seguro pela Hotmart</span>
           <span><span class="check">✓</span> Aceita Pix</span>
           <span><span class="check">✓</span> Garantia de 7 dias</span>
-          <span><span class="check">✓</span> Cancele quando quiser</span>
+          <span><span class="check">✓</span> Acesso vitalício</span>
         </div>
         <div class="hero-stats">
           <div class="stat"><b>6</b><span>etapas no roadmap</span></div>
@@ -515,7 +516,7 @@ src="https://www.facebook.com/tr?id=2129746911007245&ev=PageView&noscript=1"
               <td>Preço</td>
               <td data-l="Sozinho">Grátis — e custa seu tempo</td>
               <td data-l="Curso">R$ 778 à vista, pagamento único*</td>
-              <td data-l="Operação Claude" class="hl"><b>A partir de R$ 39,90/mês, cancele quando quiser</b></td>
+              <td data-l="Operação Claude" class="hl"><b>R$ 97 à vista, pagamento único, acesso vitalício</b></td>
             </tr>
           </tbody>
         </table>
@@ -528,38 +529,24 @@ src="https://www.facebook.com/tr?id=2129746911007245&ev=PageView&noscript=1"
   <section id="planos" class="pricing-wrap">
     <div class="wrap">
       <div class="section-head center reveal">
-        <div class="eyebrow">Planos</div>
-        <h2>Menos que um almoço por mês.<br /><span class="serif">Para economizar horas toda semana.</span></h2>
-        <p class="sub">Assinatura simples, sem fidelidade e sem taxa escondida. Você entra hoje, faz o primeiro passo em 15 minutos — e pode cancelar em dois cliques quando quiser.</p>
+        <div class="eyebrow">Oferta</div>
+        <h2>Pague uma vez.<br /><span class="serif">Use para sempre.</span></h2>
+        <p class="sub">Pagamento único, sem mensalidade e sem taxa escondida. Você entra hoje, faz o primeiro passo em 15 minutos e o acesso é seu para sempre.</p>
       </div>
-      <div class="plans">
-        <article class="plan reveal">
-          <h3>Mensal</h3>
-          <div class="price"><span class="cur">R$</span><span class="val">49,90</span><span class="per">/mês</span></div>
-          <p class="total">Cobrado mensalmente. <b>Sem fidelidade.</b></p>
-          <ul>
-            <li>Acesso completo ao Método Roadmap Claude (6 etapas)</li>
-            <li>Um passo guiado por dia</li>
-            <li>Modelos e prompts prontos para copiar</li>
-            <li>Atualizações do roadmap incluídas</li>
-            <li class="off">Economize 20% no plano trimestral</li>
-          </ul>
-          <a class="btn btn-ghost btn-block" href="https://pay.hotmart.com/E108814145P?off=i15n461z&amp;checkoutMode=10" target="_blank" rel="noopener">Assinar o Mensal</a>
-          <p class="plan-note">Pagamento seguro pela Hotmart · Aceita Pix · Garantia de 7 dias</p>
-        </article>
+      <div class="plans one">
         <article class="plan pop reveal">
-          <span class="pop-tag">Mais popular</span>
-          <h3>Trimestral <span class="save">−20%</span></h3>
-          <div class="price"><span class="cur">R$</span><span class="val">39,90</span><span class="per">/mês</span></div>
-          <p class="total">Total de <b>R$ 119,70</b> a cada 3 meses. Sem fidelidade.</p>
+          <span class="pop-tag">Acesso vitalício</span>
+          <h3>Operação Claude completa</h3>
+          <div class="price"><span class="cur">R$</span><span class="val">97</span><span class="per">à vista</span></div>
+          <p class="total">ou <b>12x de R$ 10,03</b> no cartão (parcelado com acréscimo)</p>
           <ul>
-            <li>Acesso completo ao Método Roadmap Claude (6 etapas)</li>
+            <li>Acesso vitalício ao Método Roadmap Claude (6 etapas)</li>
             <li>Um passo guiado por dia</li>
             <li>Modelos e prompts prontos para copiar</li>
             <li>Atualizações do roadmap incluídas</li>
-            <li><b>Tempo ideal para completar os 30 dias e montar suas Skills</b></li>
+            <li><b>Garantia incondicional de 7 dias</b></li>
           </ul>
-          <a class="btn btn-primary btn-block" href="https://pay.hotmart.com/E108814145P?off=lad3yweb&amp;checkoutMode=10" target="_blank" rel="noopener">Assinar o Trimestral →</a>
+          <a class="btn btn-primary btn-block" href="https://pay.hotmart.com/D108892589O?checkoutMode=10" target="_blank" rel="noopener">Quero o acesso vitalício →</a>
           <p class="plan-note">Pagamento seguro pela Hotmart · Aceita Pix · Garantia de 7 dias</p>
         </article>
       </div>
@@ -594,7 +581,7 @@ src="https://www.facebook.com/tr?id=2129746911007245&ev=PageView&noscript=1"
         </details>
         <details>
           <summary>Preciso pagar o Claude separado?</summary>
-          <div class="a"><p>A assinatura da Operação Claude é da plataforma de aprendizado. Os primeiros passos funcionam com a conta gratuita do Claude. Nas etapas de Skills, conexões e agentes, o plano pago do Claude libera mais recursos — e o próprio roadmap te mostra exatamente quando (e se) vale a pena para o seu caso.</p></div>
+          <div class="a"><p>A compra da Operação Claude é da plataforma de aprendizado. Os primeiros passos funcionam com a conta gratuita do Claude. Nas etapas de Skills, conexões e agentes, o plano pago do Claude libera mais recursos — e o próprio roadmap te mostra exatamente quando (e se) vale a pena para o seu caso.</p></div>
         </details>
         <details>
           <summary>Quanto tempo por dia eu preciso?</summary>
@@ -605,12 +592,12 @@ src="https://www.facebook.com/tr?id=2129746911007245&ev=PageView&noscript=1"
           <div class="a"><p>A primeira delegação real acontece na Etapa 3, por volta do dia 9 — uma tarefa repetitiva sua passa a ser executada pelo Claude. Ao fim dos 30 dias, você tem suas primeiras Skills montadas e um fluxo de trabalho que continua economizando tempo toda semana.</p></div>
         </details>
         <details>
-          <summary>Posso cancelar quando quiser?</summary>
-          <div class="a"><p>Sim. Não há fidelidade nem multa. Você cancela dentro da própria plataforma, em poucos cliques, e mantém o acesso até o fim do período já pago.</p></div>
+          <summary>É assinatura? Vou ser cobrado todo mês?</summary>
+          <div class="a"><p>Não. É pagamento único de R$ 97 (ou 12x no cartão) e o acesso é vitalício. Não existe mensalidade nem renovação.</p></div>
         </details>
         <details>
           <summary>E se eu não gostar?</summary>
-          <div class="a"><p>Você tem 7 dias de garantia incondicional a partir da assinatura. É só pedir dentro do prazo e devolvemos 100% do valor pago.</p></div>
+          <div class="a"><p>Você tem 7 dias de garantia incondicional a partir da compra. É só pedir dentro do prazo e devolvemos 100% do valor pago.</p></div>
         </details>
       </div>
     </div>
@@ -622,8 +609,8 @@ src="https://www.facebook.com/tr?id=2129746911007245&ev=PageView&noscript=1"
       <div class="final reveal">
         <h2>Daqui a 30 dias, o Claude pode estar <span class="serif">trabalhando por você</span> — ou você pode estar fazendo tudo na mão de novo.</h2>
         <p>O primeiro passo leva 15 minutos e acontece hoje. Base configurada, do jeito certo, já no primeiro dia.</p>
-        <a class="btn btn-primary" href="#planos" style="font-size:1.05rem; padding:16px 34px">Começar agora — a partir de R$ 39,90/mês</a>
-        <div class="micro">Garantia de 7 dias · Cancele quando quiser · Acesso imediato</div>
+        <a class="btn btn-primary" href="#planos" style="font-size:1.05rem; padding:16px 34px">Começar agora — R$ 97, acesso vitalício</a>
+        <div class="micro">Garantia de 7 dias · Pagamento único · Acesso imediato</div>
       </div>
     </div>
   </section>

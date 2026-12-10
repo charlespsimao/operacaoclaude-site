@@ -136,7 +136,8 @@ src="https://www.facebook.com/tr?id=2129746911007245&ev=PageView&noscript=1"
   .proof{display:flex; flex-direction:column; align-items:center; gap:14px}
   .proof-row{display:flex; gap:16px; justify-content:center; align-items:flex-start; width:100%}
   .phone{margin:0; flex:1 1 0; max-width:240px; min-width:0}
-  .phone video,.phone img{display:block; width:100%; aspect-ratio:9/16; object-fit:cover; object-position:top; border-radius:22px; border:8px solid #1C1917; background:#1C1917; box-shadow:var(--shadow)}
+  .phone .screen{position:relative; width:100%; aspect-ratio:9/16; border-radius:22px; border:8px solid #1C1917; background:#1C1917; box-shadow:var(--shadow); overflow:hidden; box-sizing:border-box}
+  .phone .screen video,.phone .screen img{position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:top; display:block}
   .phone figcaption{font-size:.8rem; color:var(--muted); text-align:center; margin-top:10px; line-height:1.4}
   .mock{background:var(--surface); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); overflow:hidden}
   .mock-bar{display:flex; align-items:center; gap:7px; padding:13px 16px; border-bottom:1px solid var(--line); background:var(--surface-2)}
@@ -362,11 +363,11 @@ src="https://www.facebook.com/tr?id=2129746911007245&ev=PageView&noscript=1"
       <div class="proof">
         <div class="proof-row">
           <figure class="phone">
-            <video src="img/anuncio-05.mp4" poster="img/anuncio-05.jpg" controls playsinline preload="metadata" width="720" height="1280" aria-label="Vídeo do anúncio da Operação Claude, feito com IA"></video>
+            <div class="screen"><video src="img/anuncio-05.mp4" poster="img/anuncio-05.jpg" controls playsinline preload="metadata" aria-label="Vídeo do anúncio da Operação Claude, feito com IA"></video></div>
             <figcaption><b>O vídeo do anúncio</b> · feito com IA</figcaption>
           </figure>
           <figure class="phone">
-            <img src="img/plataforma-real.jpg" width="360" height="720" alt="Tela real da área do aluno da Operação Claude: anel de progresso do Roadmap e o Passo 1 com checklist" loading="eager">
+            <div class="screen"><img src="img/plataforma-real.jpg" alt="Tela real da área do aluno da Operação Claude: anel de progresso do Roadmap e o Passo 1 com checklist" loading="eager"></div>
             <figcaption><b>Tela real da plataforma</b> · o passo do dia, com checklist</figcaption>
           </figure>
         </div>
